@@ -1,0 +1,33 @@
+name: Windows Store synthetic scan review
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: windows-store-screens-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v5
+        with:
+          name: ScanTools-MSIX
+          path: WindowsScanTools/store-input
+          github-token: ${{ github.token }}
+          run-id: '50972070068'
+      - run: python -X utf8 WindowsScanTools/store_screens.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-store-screens
+          path: WindowsScanTools/screens/*.png
+          retention-days: 3
+          if-no-files-found: error

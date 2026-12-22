@@ -1,0 +1,24 @@
+name: Windows provider callback checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-login-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  callback:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install cryptography==46.0.7
+      - run: python -X utf8 WindowsScanTools/test_windows_access.py -v
+      - run: python -X utf8 WindowsScanTools/test_provider_return.py -v
+        env:
+          CHECK_PROVIDER_START: '1'

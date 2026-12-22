@@ -1,0 +1,45 @@
+name: Windows Store package validation
+on:
+  workflow_dispatch:
+    inputs:
+      package_name:
+        description: Partner Center package name (leave all fields empty for validation)
+        required: false
+        type: string
+      publisher:
+        description: Package publisher from Partner Center
+        required: false
+        type: string
+      publisher_display:
+        description: Publisher display name from Partner Center
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: windows-store-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Verify release, package with Windows SDK and test extracted payload
+        run: python -X utf8 WindowsScanTools/store_package.py
+        env:
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          PUBLISHER: ${{ inputs.publisher }}
+          PUBLISHER_DISPLAY: ${{ inputs.publisher_display }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScanTools-MSIX
+          path: WindowsScanTools/store-output/*
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error

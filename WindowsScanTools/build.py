@@ -71,7 +71,9 @@ def main():
     installer = HERE / 'output/PurposeBuilt-Scan-Tools-Windows-x64.exe'
     with installer.open('rb') as stream:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-    (HERE / 'output/installer-manifest.json').write_text(json.dumps({'name':'PurposeBuilt Scan Tools','version':'1.0','architecture':'Windows x64','sha256':digest,'bytes':installer.stat().st_size,'signature':'unsigned','model_storage':'four-bit','source_revision':os.environ.get('GITHUB_SHA')},indent=2),encoding='utf-8')
+    settings = (HERE / 'installer.iss').read_text().splitlines()
+    version = next(line.split('=', 1)[1] for line in settings if line.startswith('AppVersion='))
+    (HERE / 'output/installer-manifest.json').write_text(json.dumps({'name':'PurposeBuilt Scan Tools','version':version,'architecture':'Windows x64','sha256':digest,'bytes':installer.stat().st_size,'signature':'unsigned','model_storage':'four-bit','source_revision':os.environ.get('GITHUB_SHA')},indent=2),encoding='utf-8')
     print('Installer created', installer.stat().st_size, digest)
 
 

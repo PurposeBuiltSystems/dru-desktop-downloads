@@ -7,7 +7,7 @@ Local reconstruction, guided repair and model exports for Digital ROW Utilities 
 - [Windows x64 installer](https://github.com/PurposeBuiltSystems/dru-desktop-downloads/releases/download/desktop-v1/PurposeBuilt-Scan-Tools-Windows-x64.exe), Windows 10 version 2004 or newer. The installer is unsigned and may show an unknown-publisher warning. Interactive Google/Apple sign-in and visual verification on a personal Windows PC remain pending.
 - [Apple silicon Mac download](https://github.com/PurposeBuiltSystems/dru-desktop-downloads/releases/download/desktop-v1/DRU-Desktop-Scan-Tools-macOS-arm64.zip), macOS 26 or newer. Developer ID signed, notarized and stapled.
 
-Version 1.0. A 14-day trial requires no payment method. A $99 one-time desktop license covers major version 1. Active DRU Pro accounts have desktop access through sign-in.
+Windows 1.0.1 and Mac 1.0. For older Windows installations, install 1.0.1 to open the new Scan Cloud address. A 14-day trial requires no payment method. A $99 one-time desktop license covers major version 1. Active DRU Pro accounts have desktop access through sign-in.
 
 Windows installation, encrypted licensing, real trial activation, license-file import/export, synthetic photo reconstruction, branded model exports, local library/viewer/repair pages, Unicode paths and preservation of customer data through reinstall and uninstall passed on a Windows runner. Synthetic tests do not establish physical measurement accuracy.
 

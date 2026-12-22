@@ -153,7 +153,7 @@ internal sealed class ScanForm : Form {
         var account=new LinkLabel { Text="Account", AutoSize=true, Margin=new Padding(0,8,20,0) };
         account.Click+=(s,e)=> { using(var dialog=new AccountForm(runtime)) dialog.ShowDialog(this); UpdateStatus(); };
         var cloud=new LinkLabel { Text="Open Scan Cloud", AutoSize=true, Margin=new Padding(0,8,20,0) };
-        cloud.Click+=(s,e)=>ScanRuntime.Open("https://scan-cloud-production.up.railway.app/");
+        cloud.Click+=(s,e)=>ScanRuntime.Open("https://scan.purposebuilt.systems/");
         footer.Controls.Add(account); footer.Controls.Add(cloud); layout.Controls.Add(footer); Controls.Add(layout); SetBrand();
         Shown+=async(s,e)=> { try { await Task.Run(()=>runtime.Run("bootstrap",null,null)); runtime.StartWorker(); UpdateStatus();
             try { var cached=await Task.Run(()=>runtime.Status()); if(Convert.ToString(cached["kind"])!="unlicensed") await Task.Run(()=>runtime.Run("access","license",null)); } catch(Exception) { }

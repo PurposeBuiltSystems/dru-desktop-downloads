@@ -2,7 +2,7 @@
 [Setup]
 AppId={{694D11F4-2DAA-457C-9B02-A6F7A622CA91}
 AppName={#AppName}
-AppVersion=1.0
+AppVersion=1.0.1
 AppPublisher=PurposeBuilt Systems, LLC
 AppPublisherURL=https://purposebuilt.systems
 AppSupportURL=https://purposebuilt.systems

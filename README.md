@@ -13,7 +13,7 @@ Windows installation, encrypted licensing, real trial activation, license-file i
 
 ## Scan Cloud
 
-[Open Scan Cloud](https://scan-cloud-production.up.railway.app) for hosted processing and sharing at $19.99/month. Existing active DRU Pro accounts can use their subscription. Outside recipients can view and download a finished model without an account or app. Sharing links expire after 30 days and can be revoked. Anyone holding a link can forward it. Original source photos stay private.
+[Open Scan Cloud](https://scan.purposebuilt.systems) ([purchase details](https://scan.purposebuilt.systems/purchase-info)) for hosted processing and sharing at $19.99/month. Existing active DRU Pro accounts can use their subscription. Outside recipients can view and download a finished model without an account or app. Sharing links expire after 30 days and can be revoked. Anyone holding a link can forward it. Original source photos stay private.
 
 ## Accuracy
 
